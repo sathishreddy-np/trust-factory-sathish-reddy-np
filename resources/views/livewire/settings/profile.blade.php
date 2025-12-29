@@ -7,6 +7,7 @@ use Illuminate\Validation\Rule;
 use Livewire\Volt\Component;
 
 new class extends Component {
+    public string $layout = 'components.layouts.app.sidebar';
     public string $name = '';
     public string $email = '';
 
@@ -67,9 +68,16 @@ new class extends Component {
 
         Session::flash('status', 'verification-link-sent');
     }
+
+    public function with(): array
+    {
+        return [
+            'title' => __('Settings'),
+        ];
+    }
 }; ?>
 
-<section class="w-full">
+<div class="w-full">
     @include('partials.settings-heading')
 
     <x-settings.layout :heading="__('Profile')" :subheading="__('Update your name and email address')">
@@ -113,4 +121,4 @@ new class extends Component {
 
         <livewire:settings.delete-user-form />
     </x-settings.layout>
-</section>
+</div>

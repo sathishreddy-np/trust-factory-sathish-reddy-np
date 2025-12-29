@@ -16,12 +16,14 @@ class DatabaseSeeder extends Seeder
         // User::factory(10)->create();
 
         User::firstOrCreate(
-            ['email' => 'test@example.com'],
+            ['email' => 'sathishreddy.np@gmail.com'],
             [
-                'name' => 'Test User',
+                'name' => 'Sathish Reddy NP',
                 'password' => 'password',
                 'email_verified_at' => now(),
             ]
         );
+
+        $this->call(ProductSeeder::class);
     }
 }

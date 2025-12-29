@@ -11,6 +11,8 @@ use Livewire\Volt\Component;
 use Symfony\Component\HttpFoundation\Response;
 
 new class extends Component {
+    public string $layout = 'components.layouts.app.sidebar';
+
     #[Locked]
     public bool $twoFactorEnabled;
 
@@ -175,9 +177,16 @@ new class extends Component {
             'buttonText' => __('Continue'),
         ];
     }
+
+    public function with(): array
+    {
+        return [
+            'title' => __('Settings'),
+        ];
+    }
 } ?>
 
-<section class="w-full">
+<div class="w-full">
     @include('partials.settings-heading')
 
     <x-settings.layout
@@ -381,4 +390,4 @@ new class extends Component {
             @endif
         </div>
     </flux:modal>
-</section>
+</div>

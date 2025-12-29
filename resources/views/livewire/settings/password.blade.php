@@ -6,6 +6,7 @@ use Illuminate\Validation\ValidationException;
 use Livewire\Volt\Component;
 
 new class extends Component {
+    public string $layout = 'components.layouts.app.sidebar';
     public string $current_password = '';
     public string $password = '';
     public string $password_confirmation = '';
@@ -34,9 +35,16 @@ new class extends Component {
 
         $this->dispatch('password-updated');
     }
+
+    public function with(): array
+    {
+        return [
+            'title' => __('Settings'),
+        ];
+    }
 }; ?>
 
-<section class="w-full">
+<div class="w-full">
     @include('partials.settings-heading')
 
     <x-settings.layout :heading="__('Update password')" :subheading="__('Ensure your account is using a long, random password to stay secure')">
@@ -76,4 +84,4 @@ new class extends Component {
             </div>
         </form>
     </x-settings.layout>
-</section>
+</div>
